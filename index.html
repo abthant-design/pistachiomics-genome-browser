@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Pistachio Genome Browser</title>
+    <style>
+      body { margin: 0; font-family: sans-serif; }
+      h1 { margin: 0; padding: 12px 16px; background: #5b7f2b; color: white; font-size: 20px; }
+    </style>
+  </head>
+  <body>
+    <h1>Pistachio Genome Browser</h1>
+    <div id="jbrowse"></div>
+
+    <script src="https://unpkg.com/@jbrowse/react-app2@4.3.0/dist/react-app.umd.production.min.js"></script>
+    <script>
+      async function start() {
+        // Step 1: turn on the helper (sw.js) that joins the genome pieces
+        await navigator.serviceWorker.register('sw.js')
+        if (!navigator.serviceWorker.controller) {
+          await navigator.serviceWorker.ready
+          location.reload()
+          return
+        }
+
+        // Step 2: load your settings file
+        const response = await fetch('config.json')
+        const config = await response.json()
+
+        // Step 3: build JBrowse and draw it in the empty box
+        const state = JBrowseReactApp.createViewState({ config: config })
+        const app = JBrowseReactApp.React.createElement(JBrowseReactApp.JBrowseApp, { viewState: state })
+        JBrowseReactApp.createRoot(document.getElementById('jbrowse')).render(app)
+      }
+      start()
+    </script>
+  </body>
+</html>
