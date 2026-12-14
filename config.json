@@ -1,0 +1,79 @@
+{
+  "assemblies": [
+    {
+      "name": "Pvera_Kerman_v1",
+      "displayName": "PIstachia vera 'Kerman' RefGen v1",
+      "sequence": {
+        "type": "ReferenceSequenceTrack",
+        "trackId": "genome_sequence",
+        "name": "Reference sequence",
+        "adapter": {
+          "type": "BgzipFastaAdapter",
+          "uri": "pistachio.fa.gz",
+          "faiLocation": {
+            "uri": "pistachio.fa.gz.fai"
+          },
+          "gziLocation": {
+            "uri": "pistachio.fa.gz.gzi"
+          }
+        }
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "type": "FeatureTrack",
+      "trackId": "kerman_genes",
+      "name": "Gene annotation (RefGen v1)",
+      "assemblyNames": [
+        "Pvera_Kerman_v1"
+      ],
+      "adapter": {
+        "type": "Gff3TabixAdapter",
+        "uri": "genes.sorted.gff3.gz",
+        "index": {
+          "location": {
+            "uri": "genes.sorted.gff3.gz.tbi"
+          }
+        }
+      }
+    }
+  ],
+  "defaultSession": {
+    "name": "Pistachio",
+    "views": [
+      {
+        "type": "LinearGenomeView",
+        "init": {
+          "assembly": "Pvera_Kerman_v1",
+          "loc": "Chr01:150,000-170,000",
+          "tracks": [
+            "genome_sequence",
+            "kerman_genes"
+          ]
+        }
+      }
+    ]
+  },
+  "aggregateTextSearchAdapters": [
+    {
+      "type": "TrixTextSearchAdapter",
+      "textSearchAdapterId": "Pvera_Kerman_v1-index",
+      "ixFilePath": {
+        "uri": "trix/Pvera_Kerman_v1.ix",
+        "locationType": "UriLocation"
+      },
+      "ixxFilePath": {
+        "uri": "trix/Pvera_Kerman_v1.ixx",
+        "locationType": "UriLocation"
+      },
+      "metaFilePath": {
+        "uri": "trix/Pvera_Kerman_v1_meta.json",
+        "locationType": "UriLocation"
+      },
+      "assemblyNames": [
+        "Pvera_Kerman_v1"
+      ]
+    }
+  ]
+}
